@@ -15,7 +15,7 @@ RIGHT_IN2 = 26
 RIGHT_EN = 16
 
 #pin setting
-motor_pins = [LEFT_IN1,LEFT_IN2,LEFT_EN,RIGHT_IN2,RIGHT_IN2,RIGHT_EN]
+motor_pins = [LEFT_IN1,LEFT_IN2,LEFT_EN,RIGHT_IN1,RIGHT_IN2,RIGHT_EN]
 for pin in motor_pins:
     GPIO.setup(pin,GPIO.OUT)
     
@@ -31,7 +31,7 @@ def forward(speed = 80):
     GPIO.output(LEFT_IN2,GPIO.LOW)
     GPIO.output(RIGHT_IN1,GPIO.HIGH)
     GPIO.output(RIGHT_IN2,GPIO.LOW)
-    left_pwm.ChangeDUtyCycle(speed)
+    left_pwm.ChangeDutyCycle(speed)
     right_pwm.ChangeDutyCycle(speed)
     
 def backward(speed = 80):
@@ -39,15 +39,15 @@ def backward(speed = 80):
     GPIO.output(LEFT_IN2,GPIO.HIGH)
     GPIO.output(RIGHT_IN1,GPIO.LOW)
     GPIO.output(RIGHT_IN2,GPIO.HIGH)
-    left_pwm.ChangeDUtyCycle(0)
-    right_pwm.ChangeDutyCycle(0)
+    left_pwm.ChangeDutyCycle(speed)
+    right_pwm.ChangeDutyCycle(speed)
     
 def stop():
     GPIO.output(LEFT_IN1,GPIO.LOW)
     GPIO.output(LEFT_IN2,GPIO.LOW)
     GPIO.output(RIGHT_IN1,GPIO.LOW)
     GPIO.output(RIGHT_IN2,GPIO.LOW)
-    left_pwm.ChangeDUtyCycle(0)
+    left_pwm.ChangeDutyCycle(0)
     right_pwm.ChangeDutyCycle(0)
     
 #ex
